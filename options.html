@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Shortcut Overlay — Settings</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="logo" aria-hidden="true">⌘</div>
+          <div class="brand-text">
+            <div class="brand-name">Shortcut Overlay</div>
+            <div class="hotkey-hint" id="hotkey-hint">Toggle: —</div>
+          </div>
+        </div>
+
+        <section class="section">
+          <div class="section-header">
+            <div class="section-title">Domains</div>
+            <button class="btn-icon" id="add-domain" title="Add domain" aria-label="Add domain">+</button>
+          </div>
+          <div class="domain-list" id="domain-list" role="listbox"></div>
+        </section>
+
+        <section class="section">
+          <div class="section-title">Global settings</div>
+          <label class="field">
+            <input type="checkbox" id="global-autoshow" />
+            <span>Auto-show overlay on matching sites</span>
+          </label>
+          <label class="field">
+            <span class="label">Default position</span>
+            <select id="global-position">
+              <option value="bottom-right">Bottom right</option>
+              <option value="bottom-left">Bottom left</option>
+              <option value="top-right">Top right</option>
+              <option value="top-left">Top left</option>
+            </select>
+          </label>
+          <a class="link" id="change-hotkey" href="#">Change keyboard shortcut</a>
+        </section>
+
+        <footer class="footer">
+          <button class="btn ghost" id="export-btn">Export</button>
+          <button class="btn ghost" id="import-btn">Import</button>
+          <input type="file" id="import-file" accept="application/json" hidden />
+        </footer>
+      </aside>
+
+      <main class="main" id="main">
+        <div class="empty-state" id="empty-state">
+          <div class="empty-icon">⌘</div>
+          <h2>No domain selected</h2>
+          <p>Add a domain in the sidebar to start configuring shortcuts.</p>
+          <button class="btn primary" id="empty-add">Add your first domain</button>
+        </div>
+
+        <div class="editor" id="editor" hidden>
+          <div class="editor-header">
+            <input type="text" id="field-pattern" class="title-input" placeholder="e.g. github.com" />
+            <div class="save-status" id="save-status" aria-live="polite"></div>
+          </div>
+
+          <div class="grid-2">
+            <label class="field">
+              <span class="label">Match type</span>
+              <select id="field-matchtype">
+                <option value="suffix">Suffix</option>
+                <option value="exact">Exact</option>
+                <option value="regex">Regex</option>
+              </select>
+              <span class="hint" id="match-hint"></span>
+            </label>
+            <label class="field">
+              <span class="label">Label (shown in overlay)</span>
+              <input type="text" id="field-label" placeholder="e.g. GitHub" />
+            </label>
+          </div>
+
+          <label class="field">
+            <input type="checkbox" id="field-autoshow" />
+            <span>Auto-show overlay on this domain</span>
+          </label>
+
+          <section class="shortcuts">
+            <div class="section-header">
+              <div class="section-title">Shortcuts</div>
+              <button class="btn" id="add-shortcut">Add shortcut</button>
+            </div>
+            <div class="shortcut-rows" id="shortcut-rows"></div>
+            <p class="legend">
+              Separate a combo with <code>+</code> (e.g. <code>Ctrl+K</code>). Separate a sequence with a space (e.g. <code>g p</code> = press <kbd>g</kbd> then <kbd>p</kbd>).
+            </p>
+          </section>
+
+          <section class="danger">
+            <div class="section-title">Danger zone</div>
+            <button class="btn danger" id="delete-domain">Delete this domain</button>
+          </section>
+        </div>
+      </main>
+    </div>
+    <script src="options.js"></script>
+  </body>
+</html>
